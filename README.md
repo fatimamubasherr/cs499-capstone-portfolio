@@ -1,3 +1,36 @@
+# Search & Rescue · A Python and MongoDB case study
+
+**[Explore the interactive case study](https://fatimamubasherr.github.io/cs499-capstone-portfolio/case-study.html)** · [Academic portfolio](https://fatimamubasherr.github.io/cs499-capstone-portfolio/) · [Original dashboard](https://github.com/fatimamubasherr/cs340_client_server_development)
+
+I came back to my rescue dog dashboard with a question. If two dogs meet the same search criteria, can I explain why one appears first?
+
+Try giving the unnamed dog a name in the [ranking experiment](https://fatimamubasherr.github.io/cs499-capstone-portfolio/case-study.html). The dog moves from second to first. That five-point change made me question whether record completeness belongs in a score intended to help people choose training candidates.
+
+## How the system works
+
+| Layer | Engineering decision |
+| --- | --- |
+| Dash interface | Send the selected rescue category to the service and display the returned records. |
+| Python service | Keep water, mountain and disaster rescue profiles in one place. |
+| MongoDB repository | Read selected fields, validate operations and define indexes for lookup and reporting. |
+| Search engine | Filter by profile, score each match, break ties by animal ID and paginate the results. |
+
+The category lookup retrieves up to 250 records by default before the final ranking step. This limits the scope of the result. A useful next test would compare those rankings with a full search on the same data.
+
+## Reproduce the tests
+
+Download the [final implementation](artifacts/CS499_Milestone_Four_Artifact_Fatima_Mubasher.zip). The archive retains its earlier milestone folder name. From the extracted folder containing `enhanced`, run the following in a Python environment with pytest installed.
+
+```sh
+cd enhanced
+python -m pytest -q
+```
+
+**28 tests passed** in a local run with Python 3.12. This covers search, scoring, validation, configuration, services and repository behavior using test doubles. The interactive page displays precomputed output from the Python engine using fictional records. No live database is required for the walkthrough.
+
+<details>
+<summary>CS 499 · Original capstone documentation and program outcomes</summary>
+
 # CS 499 Computer Science Capstone ePortfolio
 
 This repository contains my final **CS 499 Computer Science Capstone ePortfolio** for Southern New Hampshire University.
@@ -14,7 +47,7 @@ Rather than presenting three unrelated assignments, I used the same underlying s
 
 The completed GitHub Pages portfolio is available at:
 
-**https://fatimamubasherr.github.io/**
+**https://fatimamubasherr.github.io/cs499-capstone-portfolio/**
 
 ## Portfolio Focus
 
@@ -100,6 +133,7 @@ The completed portfolio demonstrates the five Computer Science program outcomes:
 ```text
 cs499-capstone-portfolio/
 │
+├── case-study.html
 ├── index.html
 ├── styles-v2.css
 ├── README.md
@@ -114,3 +148,6 @@ cs499-capstone-portfolio/
     ├── CS499_Milestone_Two_Narrative_Fatima_Mubasher.docx
     ├── CS499_Milestone_Three_Narrative_Fatima_Mubasher.docx
     └── CS499_Milestone_Four_Narrative_Fatima_Mubasher.docx
+
+
+</details>
